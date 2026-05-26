@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Harsh DevOps Project</title>
+
+  <style>
+
+    body{
+      margin:0;
+      padding:0;
+      font-family:Arial;
+      background:#0f172a;
+      color:white;
+      text-align:center;
+    }
+
+    .container{
+      margin-top:120px;
+    }
+
+    .box{
+      width:700px;
+      margin:auto;
+      padding:40px;
+      border-radius:20px;
+      background:#111827;
+      box-shadow:0px 0px 30px cyan;
+    }
+
+    h1{
+      color:cyan;
+      font-size:60px;
+      text-shadow:0px 0px 20px cyan;
+    }
+
+    h2{
+      color:orange;
+    }
+
+    .status{
+      margin-top:40px;
+      font-size:25px;
+      color:#00ff99;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="box">
+
+    <h1>Harsh Kumar</h1>
+
+    <h2>Three Tier DevOps Project</h2>
+
+    <p>Frontend + Backend + MySQL + Docker + Jenkins</p>
+</html>
+
+<h3 id="backend-status">Checking Backend...</h3>
+
+<script>
+
+async function checkBackend() {
+
+  try {
+
+    const response = await fetch('http://172.20.10.6:5000/');
+
+    const data = await response.text();
+
+    document.getElementById('backend-status').innerHTML = data;
+
+  } catch (error) {
+
+    document.getElementById('backend-status').innerHTML =
+      "❌ Backend Connection Failed";
+
+  }
+
+}
+
+checkBackend();
+
+</script>

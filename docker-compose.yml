@@ -1,0 +1,40 @@
+version: '3'
+
+services:
+
+  mysql-db:
+    image: mysql:8.0
+    container_name: mysql-db
+    restart: always
+
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: devopsdb
+
+    ports:
+      - "3306:3306"
+
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  backend:
+    build: ./backend
+    container_name: backend
+    restart: always
+
+    ports:
+      - "5000:5000"
+
+    depends_on:
+      - mysql-db
+
+  frontend:
+    build: ./frontend
+    container_name: frontend
+    restart: always
+
+    ports:
+      - "9090:80"
+
+    depends_on:
+      - backend
